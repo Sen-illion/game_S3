@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>描线中</title>
+  <link rel="stylesheet" href="css/common.css">
+</head>
+<body class="page">
+  <div class="card">
+    <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+      <span style="font-size:1.1rem; font-weight:700;">第 <span id="progress">1</span> / <span id="total">10</span> 题</span>
+      <span style="color:rgba(0,0,0,0.6);" id="title">直线</span>
+    </div>
+    <div class="canvas-wrap">
+      <canvas id="board"></canvas>
+    </div>
+    <div style="display:flex; justify-content:space-between; color:rgba(0,0,0,0.6); font-size:14px;">
+      <span>覆盖率：<span id="coveragePct">0</span>%</span>
+      <span>越界率：<span id="outsidePct">0</span>%</span>
+    </div>
+    <div id="resultBanner" style="display:none; margin-top:16px; padding:14px; border-radius:10px; text-align:center; font-size:1.1rem; font-weight:700;"></div>
+    <div class="row" style="margin-top:16px;">
+      <button type="button" class="btn secondary" id="redo">重画本题</button>
+      <button type="button" class="btn" id="submit">提交本题</button>
+    </div>
+  </div>
+  <div id="toast"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/params.js"></script>
+  <script src="js/rand.js"></script>
+  <script src="js/templateGen.js"></script>
+  <script src="js/geom.js"></script>
+  <script src="js/judge.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

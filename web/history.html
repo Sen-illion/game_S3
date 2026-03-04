@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>历史记录</title>
+  <link rel="stylesheet" href="css/common.css">
+</head>
+<body class="page">
+  <div class="card">
+    <div style="display:flex; align-items:center; justify-content:space-between;">
+      <h1 style="font-size:1.1rem; font-weight:800;">历史记录</h1>
+      <span style="color:rgba(0,0,0,0.6); font-size:14px;">最多保留 50 局</span>
+    </div>
+    <div id="list" style="margin-top:14px;"></div>
+    <div style="margin-top:18px;">
+      <a href="index.html" class="btn secondary">返回首页</a>
+    </div>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script>
+    (function () {
+      var list = window.TraceStorage.loadHistory();
+      var el = document.getElementById("list");
+      if (!list.length) {
+        el.innerHTML = "<p style='color:rgba(0,0,0,0.6)'>暂无记录，先去玩一局吧。</p>";
+        return;
+      }
+      var labels = { L: "L", C: "C", LS: "LS", CS: "CS" };
+      list.forEach(function (s) {
+        var row = document.createElement("a");
+        row.href = "historyDetail.html?id=" + encodeURIComponent(s.id);
+        row.style.cssText = "display:block; padding:16px 0; border-bottom:2px solid rgba(0,0,0,0.06); text-decoration:none; color:inherit;";
+        row.innerHTML = "<div style='display:flex; align-items:center; justify-content:space-between'><span style='font-weight:700'>" + (s.createdAt || "") + "</span><span style='font-size:1rem; font-weight:900'>" + (s.finalScore || 0) + " 分</span></div>";
+        var flagsDiv = document.createElement("div");
+        flagsDiv.style.cssText = "margin-top:8px; display:flex; gap:8px; flex-wrap:wrap;";
+        ["L", "C", "LS", "CS"].forEach(function (k) {
+          var sp = document.createElement("span");
+          sp.style.cssText = "padding:6px 10px; border-radius:999px; font-size:13px; background:" + (s.flags && s.flags[k] ? "#111" : "#eee") + "; color:" + (s.flags && s.flags[k] ? "#fff" : "#666");
+          sp.textContent = labels[k];
+          flagsDiv.appendChild(sp);
+        });
+        row.appendChild(flagsDiv);
+        el.appendChild(row);
+      });
+    })();
+  </script>
+</body>
+</html>

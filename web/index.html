@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>描线游戏</title>
+  <link rel="stylesheet" href="css/common.css">
+</head>
+<body class="page">
+  <div class="card">
+    <h1 style="font-size: 1.5rem; font-weight: 700;">描线与形状</h1>
+    <p style="margin-top: 12px; color: rgba(0,0,0,0.6); line-height: 1.6;">
+      一局 10 题，手指/鼠标沿着模板描画。每题只判断是否过关，结算按能力给 1–4 分。
+    </p>
+    <div style="margin-top: 24px;">
+      <a href="game.html" id="startLink" class="btn">开始游戏</a>
+    </div>
+    <div style="margin-top: 12px;">
+      <a href="history.html" class="btn secondary">查看历史记录</a>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var link = document.getElementById('startLink');
+      if (link && location.search) link.href = 'game.html' + location.search;
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>记录详情</title>
+  <link rel="stylesheet" href="css/common.css">
+</head>
+<body class="page">
+  <div class="card" id="card">
+    <h1 style="font-size:1.5rem; font-weight:900;"><span id="score">0</span> 分</h1>
+    <p style="margin-top:8px; color:rgba(0,0,0,0.6);" id="createdAt"></p>
+    <div style="margin-top:16px; display:flex; flex-wrap:wrap; gap:10px;" id="flags"></div>
+  </div>
+  <div class="card" style="margin-top:18px;" id="roundsCard">
+    <h2 style="font-size:1rem; font-weight:800;">明细（10题）</h2>
+    <div id="rounds" style="margin-top:12px;"></div>
+  </div>
+  <div style="margin-top:18px; max-width:480px; margin-left:auto; margin-right:auto;">
+    <a href="history.html" class="btn secondary">返回</a>
+  </div>
+  <div id="notFound" style="display:none; padding:24px; text-align:center;">
+    <p>该记录不存在。</p>
+    <a href="history.html" class="btn" style="margin-top:12px;">返回历史</a>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script>
+    (function () {
+      var q = {};
+      location.search.slice(1).split("&").forEach(function (pair) {
+        var p = pair.split("=");
+        q[decodeURIComponent(p[0])] = decodeURIComponent((p[1] || "").replace(/\+/g, " "));
+      });
+      var id = q.id;
+      var card = document.getElementById("card");
+      var roundsCard = document.getElementById("roundsCard");
+      var notFound = document.getElementById("notFound");
+
+      if (!id) {
+        card.style.display = "none";
+        roundsCard.style.display = "none";
+        notFound.style.display = "block";
+        return;
+      }
+
+      var session = window.TraceStorage.getSessionById(id);
+      if (!session) {
+        card.style.display = "none";
+        roundsCard.style.display = "none";
+        notFound.style.display = "block";
+        return;
+      }
+
+      document.getElementById("score").textContent = session.finalScore || 0;
+      document.getElementById("createdAt").textContent = session.createdAt || "";
+      var flags = session.flags || { L: false, C: false, LS: false, CS: false };
+      var labels = { L: "直线 L", C: "曲线 C", LS: "直线形状 LS", CS: "曲线图形 CS" };
+      var flagsEl = document.getElementById("flags");
+      ["L", "C", "LS", "CS"].forEach(function (k) {
+        var span = document.createElement("span");
+        span.style.cssText = "padding:10px 14px; border-radius:999px; font-size:14px; background:" + (flags[k] ? "#111" : "#eee") + "; color:" + (flags[k] ? "#fff" : "#666");
+        span.textContent = labels[k];
+        flagsEl.appendChild(span);
+      });
+
+      var rounds = session.rounds || [];
+      var roundsEl = document.getElementById("rounds");
+      rounds.forEach(function (r, i) {
+        var row = document.createElement("div");
+        row.style.cssText = "display:flex; align-items:center; justify-content:space-between; padding:14px 0; border-bottom:2px solid rgba(0,0,0,0.06);";
+        row.innerHTML = "<div><div style='font-weight:600'>" + (i + 1) + ". " + (r.title || "") + "</div><div style='font-size:13px; color:rgba(0,0,0,0.6)'>覆盖 " + Math.round((r.coverage || 0) * 100) + "% / 越界 " + Math.round((r.outsideRate || 0) * 100) + "%</div></div><div style='font-weight:800; color:" + (r.pass ? "#027a48" : "#b42318") + "'>" + (r.pass ? "通过" : "未通过") + "</div>";
+        roundsEl.appendChild(row);
+      });
+    })();
+  </script>
+</body>
+</html>
