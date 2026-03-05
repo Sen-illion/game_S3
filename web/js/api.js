@@ -2,6 +2,7 @@
 
 function sendGameData(data, token) {
   token = token || 'test_token';
+  console.log('[调试] 发送的数据:', data);
   fetch(API_CONFIG.SAVE_DATA_URL, {
     method: 'POST',
     mode: 'cors',
