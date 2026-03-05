@@ -3,11 +3,12 @@
   function defaultJudgeConfig() {
     return {
       templateWidthPx: 14,
-      toleranceFactor: 0.22,
+      toleranceFactor: 0.6,
+      minTolerancePx: 3,
       minStrokePoints: 8,
-      maxOutsideRate: 0.5,
-      minCoverage: 0.52,
-      maxStrokeLengthRatio: 1.35,
+      maxOutsideRate: 0.28,
+      minCoverage: 0.5,
+      maxStrokeLengthRatio: 1.25,
       templateQuality: 160,
       simplifyMinDistPx: 2.5,
       smoothWindow: 3
@@ -17,10 +18,11 @@
     cfg = cfg || {};
     var c = Object.assign(defaultJudgeConfig(), cfg);
     if (!rawStrokePoints || rawStrokePoints.length < c.minStrokePoints) {
-      return { pass: false, coverage: 0, outsideRate: 1, tolerancePx: c.templateWidthPx * c.toleranceFactor, lengthRatio: Infinity };
+      return { pass: false, coverage: 0, outsideRate: 1, tolerancePx: c.minTolerancePx || 3, lengthRatio: Infinity };
     }
     var templateWidthPx = (template && template.stroke && template.stroke.templateWidth) ? template.stroke.templateWidth : c.templateWidthPx;
     var tolerancePx = templateWidthPx * G.clamp01(c.toleranceFactor);
+    if (c.minTolerancePx != null && tolerancePx < c.minTolerancePx) tolerancePx = c.minTolerancePx;
     var strokePoints1 = G.simplifyByMinDist(rawStrokePoints, c.simplifyMinDistPx);
     var strokePoints = G.movingAverage(strokePoints1, c.smoothWindow);
     var templateSamples = G.sampleTemplate(template, canvasW, canvasH, c.templateQuality);

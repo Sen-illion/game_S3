@@ -11,8 +11,8 @@
       if (k) q[k] = v;
     });
 
-    var def = typeof URL_PARAMS_DEFAULTS !== 'undefined' ? URL_PARAMS_DEFAULTS : { user_id: 'test_user', token: 'test_token', difficulty: 1, LEVELS_BY_DIFFICULTY: { 1: 1, 2: 2, 3: 5, 4: 10 } };
-    var levelsByDiff = def.LEVELS_BY_DIFFICULTY || { 1: 1, 2: 2, 3: 5, 4: 10 };
+    var def = typeof URL_PARAMS_DEFAULTS !== 'undefined' ? URL_PARAMS_DEFAULTS : { user_id: 'test_user', token: 'test_token', difficulty: 1, LEVELS_BY_DIFFICULTY: { 1: 10, 2: 10, 3: 10, 4: 10 } };
+    var levelsByDiff = def.LEVELS_BY_DIFFICULTY || { 1: 10, 2: 10, 3: 10, 4: 10 };
 
     var user_id = (q.user_id !== undefined && q.user_id !== '') ? String(q.user_id) : (def.user_id || 'test_user');
     var token = (q.token !== undefined && q.token !== '') ? String(q.token) : (def.token || 'test_token');

@@ -8,7 +8,7 @@ var URL_PARAMS_DEFAULTS = {
   user_id: 'test_user',
   token: 'test_token',
   difficulty: 1,
-  LEVELS_BY_DIFFICULTY: { 1: 1, 2: 2, 3: 5, 4: 10 }
+  LEVELS_BY_DIFFICULTY: { 1: 10, 2: 10, 3: 10, 4: 10 }
 };
 
-var GAME_ID = 'TRACE_A1';
+var GAME_ID = 'ABLLS_S3';

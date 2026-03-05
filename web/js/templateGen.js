@@ -15,7 +15,7 @@
         b: { x: CX - span * Math.cos(angle), y: CY - span * Math.sin(angle) }
       });
     }
-    return { meta: { id: makeId("line"), kind: "line", category: "L", title: "直线" }, stroke: { templateWidth: 14 }, geom: { segments: segments } };
+    return { meta: { id: makeId("line"), kind: "line", category: "L", title: "直线" }, stroke: { templateWidth: 10 }, geom: { segments: segments } };
   }
 
   function genCurveTemplate() {
@@ -26,7 +26,7 @@
     var bend = R.rand(0.08, 0.16);
     var p1 = { x: CX + bend * Math.cos(a0 + Math.PI / 2), y: CY + bend * Math.sin(a0 + Math.PI / 2) };
     var p2 = { x: CX - bend * Math.cos(a0 + Math.PI / 2), y: CY - bend * Math.sin(a0 + Math.PI / 2) };
-    return { meta: { id: makeId("curve"), kind: "curve", category: "C", title: "曲线" }, stroke: { templateWidth: 14 }, geom: { segments: [{ t: "bezier", p0: p0, p1: p1, p2: p2, p3: p3 }] } };
+    return { meta: { id: makeId("curve"), kind: "curve", category: "C", title: "曲线" }, stroke: { templateWidth: 10 }, geom: { segments: [{ t: "bezier", p0: p0, p1: p1, p2: p2, p3: p3 }] } };
   }
 
   function genRectLike() {
@@ -51,13 +51,13 @@
     var which = R.choice(["rect", "rect", "tri"]);
     var points = which === "tri" ? genTriangle() : genRectLike();
     var title = which === "tri" ? "三角形" : R.choice(["方形", "长方形"]);
-    return { meta: { id: makeId("lineShape"), kind: "lineShape", category: "LS", title: title }, stroke: { templateWidth: 14 }, geom: { segments: [{ t: "poly", points: points, closed: true }] } };
+    return { meta: { id: makeId("lineShape"), kind: "lineShape", category: "LS", title: title }, stroke: { templateWidth: 10 }, geom: { segments: [{ t: "poly", points: points, closed: true }] } };
   }
 
   function genEllipseTemplate() {
     var rx = R.rand(0.14, 0.22), ry = R.rand(0.12, 0.2), rot = R.rand(-0.6, 0.6);
     var title = Math.abs(rx - ry) < 0.04 ? "圆形" : "椭圆形";
-    return { meta: { id: makeId("curveShape"), kind: "curveShape", category: "CS", title: title }, stroke: { templateWidth: 14 }, geom: { segments: [{ t: "ellipse", c: { x: CX, y: CY }, rx: rx, ry: ry, rot: rot }] } };
+    return { meta: { id: makeId("curveShape"), kind: "curveShape", category: "CS", title: title }, stroke: { templateWidth: 10 }, geom: { segments: [{ t: "ellipse", c: { x: CX, y: CY }, rx: rx, ry: ry, rot: rot }] } };
   }
 
   function createRoundSet10() {

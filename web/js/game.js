@@ -45,7 +45,7 @@
     finalScore: 0,
     urlParams: { user_id: urlParams.user_id, token: urlParams.token, difficulty: urlParams.difficulty, levels: levelsCount },
     gameLoadTime: gameLoadTime,
-    gameId: (typeof GAME_ID !== 'undefined' ? GAME_ID : 'TRACE_A1')
+    gameId: (typeof GAME_ID !== 'undefined' ? GAME_ID : 'ABLLS_S3')
   };
 
   function resize() {
